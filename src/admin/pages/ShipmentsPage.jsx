@@ -3,9 +3,10 @@ import { MdSearch, MdAdd, MdFilterList, MdEdit, MdDelete, MdVisibility } from "r
 import { statusColor } from "../../utils/formatters.js";
 import { useShipments } from "../../context/ShipmentsContext.jsx";
 import ShipmentModal from "../components/ShipmentModal.jsx";
+import ConfirmModal from "../components/ConfirmModal.jsx";
 import "./ShipmentsPage.css";
 
-const STATUSES = ["All", "Processing", "In Transit", "Out for Delivery", "Delivered", "On Hold", "Cancelled"];
+const STATUSES = ["All", "processing", "shipped", "in transit", "out for delivery", "delivered", "on hold", "cancelled"];
 
 export default function ShipmentsPage() {
   // Read from shared context — changes here reflect on the public tracking page instantly
@@ -13,7 +14,8 @@ export default function ShipmentsPage() {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
-  const [modal, setModal] = useState(null); // { mode: "view"|"edit"|"create", data? }
+  const [modal, setModal] = useState(null);
+  const [confirmId, setConfirmId] = useState(null); // id of shipment pending delete
 
   const filtered = shipments.filter((s) => {
     const matchSearch =
@@ -24,18 +26,28 @@ export default function ShipmentsPage() {
   });
 
   function handleDelete(id) {
-    if (window.confirm("Delete this shipment?")) {
-      deleteShipment(id);
-    }
+    setConfirmId(id);
   }
 
-  function handleSave(data) {
-    if (modal.mode === "create") {
-      addShipment(data);
+  function handleConfirmDelete() {
+    deleteShipment(confirmId);
+    setConfirmId(null);
+  }
+
+  async function handleSave(data, mode) {
+    if (mode === "create") {
+      return addShipment(data);
     } else {
-      updateShipment(data);
+      try {
+        await updateShipment(data);
+      } catch (err) {
+        const msg = err?.response?.data?.message || err?.response?.data?.error || err?.message || "Unknown error";
+        console.error("Update failed:", err?.response?.data || err);
+        alert("Failed to save: " + msg);
+        return;
+      }
+      setModal(null);
     }
-    setModal(null);
   }
 
   return (
@@ -89,12 +101,13 @@ export default function ShipmentsPage() {
                 <th>Weight</th>
                 <th>Status</th>
                 <th>Date</th>
+                <th>Est. Delivery</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={9} className="td-empty">No shipments found.</td></tr>
+                <tr><td colSpan={10} className="td-empty">No shipments found.</td></tr>
               ) : filtered.map((s) => {
                 const sc = statusColor(s.status);
                 return (
@@ -111,6 +124,7 @@ export default function ShipmentsPage() {
                       </span>
                     </td>
                     <td className="td-muted">{s.date}</td>
+                    <td className="td-muted">{s.estimatedDelivery || "—"}</td>
                     <td>
                       <div className="row-actions">
                         <button title="View" onClick={() => setModal({ mode: "view", data: s })}>
@@ -138,6 +152,14 @@ export default function ShipmentsPage() {
           data={modal.data}
           onClose={() => setModal(null)}
           onSave={handleSave}
+        />
+      )}
+
+      {confirmId && (
+        <ConfirmModal
+          message="Are you sure you want to delete this shipment? This action cannot be undone."
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setConfirmId(null)}
         />
       )}
     </div>

@@ -5,12 +5,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
-  gap: 16px;
+  padding: 0 24px;
+  gap: 12px;
   position: sticky;
   top: 0;
   z-index: 10;
 }
+
+.topbar-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.topbar-hamburger:hover { background: #f3f4f6; }
 
 .topbar-search {
   display: flex;
@@ -21,7 +34,7 @@
   border-radius: 8px;
   padding: 8px 12px;
   flex: 1;
-  max-width: 400px;
+  max-width: 380px;
 }
 
 .topbar-search input {
@@ -32,6 +45,7 @@
   color: #111827;
   flex: 1;
   font-family: inherit;
+  min-width: 0;
 }
 
 .topbar-search button {
@@ -40,12 +54,14 @@
   cursor: pointer;
   display: flex;
   padding: 0;
+  flex-shrink: 0;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .topbar-notif {
@@ -110,8 +126,8 @@
   margin: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .admin-topbar { padding: 0 16px; }
-  .topbar-search { max-width: 200px; }
+  .topbar-hamburger { display: flex; }
   .topbar-user-info { display: none; }
 }

@@ -6,30 +6,22 @@ import { useAuth } from "../../context/useAuth.js";
 import "./LoginPage.css";
 
 export default function LoginPage() {
-  const { login, isLoggedIn } = useAuth();
+  const { login, loginError, isLoggedIn } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  // Already logged in, go to dashboard
-  if (isLoggedIn) {
-    return <Navigate to="/admin" replace />;
-  }
+  if (isLoggedIn) return <Navigate to="/admin" replace />;
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-
-    if (!email || !password) {
-      setError("Please enter your email and password.");
-      return;
-    }
-
-    // TODO: validate credentials against real API
-    login(email, password);
-    navigate("/admin");
+    setLoading(true);
+    const ok = await login(email, password);
+    setLoading(false);
+    if (ok) navigate("/admin");
   }
 
   return (
@@ -43,17 +35,18 @@ export default function LoginPage() {
         <h1 className="login-title">Admin Login</h1>
         <p className="login-subtitle">Sign in to manage shipments and customers.</p>
 
-        {error && <div className="login-error">{error}</div>}
+        {loginError && <div className="login-error">{loginError}</div>}
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-field">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Company Email</label>
             <input
               id="email"
-              type="email"
-              placeholder="admin@swiftship.com"
+              // type="email"
+              placeholder="admin@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -66,25 +59,20 @@ export default function LoginPage() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                required
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label="Toggle password visibility"
-              >
+              <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password">
                 {showPassword ? <MdVisibilityOff size={18} /> : <MdVisibility size={18} />}
               </button>
             </div>
           </div>
 
-          <button type="submit" className="login-btn">
-            Sign In
+          <button type="submit" className="login-btn" disabled={loading}>
+            {loading ? <span className="login-spinner" /> : "Sign In"}
           </button>
         </form>
 
-        <p className="login-back">
-          <a href="/">← Back to main site</a>
-        </p>
+        <p className="login-back"><a href="/">← Back to main site</a></p>
       </div>
     </div>
   );

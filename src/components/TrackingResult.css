@@ -279,3 +279,48 @@
 @media (max-width: 400px) {
   .tr-info-grid { grid-template-columns: 1fr; }
 }
+
+.tl-empty {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  padding: 16px 0;
+  margin: 0;
+}
+
+/* Special timeline steps: cancelled / on hold */
+.tl-special {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.tl-special-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tl-special-cancelled .tl-special-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.tl-special-hold .tl-special-icon {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.tl-special .tl-step-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tl-special-cancelled .tl-step-name { color: #dc2626; }
+.tl-special-hold .tl-step-name { color: #6b7280; }

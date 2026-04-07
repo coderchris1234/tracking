@@ -1,33 +1,44 @@
 import api from "./axiosInstance";
 
-// TODO: replace mock data with these calls when the backend is ready
+// POST /login
+export async function loginAdmin(companyEmail, password) {
+  const response = await api.post("/login", { companyEmail, password });
+  return response.data; // { token, ... }
+}
 
-export async function getShipments() {
-  const response = await api.get("/shipments");
+// GET /allOrders
+export async function getAllOrders() {
+  const response = await api.get("/allOrders");
+  return response.data; // { message, data: [...] }
+}
+
+// POST /order
+export async function createOrder(data) {
+  // data: { customerName, weight, origin, destination, carrier }
+  const response = await api.post("/order", data);
   return response.data;
 }
 
-export async function createShipment(data) {
-  const response = await api.post("/shipments", data);
+// GET /order/track/:trackingId
+export async function trackOrder(trackingId) {
+  const response = await api.get(`/order/track/${trackingId}`);
   return response.data;
 }
 
-export async function updateShipment(id, data) {
-  const response = await api.put(`/shipments/${id}`, data);
+// PATCH /alter/:id
+export async function updateOrder(id, data) {
+  const response = await api.patch(`/alter/${id}`, data);
   return response.data;
 }
 
-export async function deleteShipment(id) {
-  const response = await api.delete(`/shipments/${id}`);
+// DELETE /remove/:id
+export async function deleteOrder(id) {
+  const response = await api.delete(`/remove/${id}`);
   return response.data;
 }
 
-export async function trackShipment(trackingId) {
-  const response = await api.get(`/track/${trackingId}`);
+// GET /dashboard
+export async function getDashboardMetrics() {
+  const response = await api.get("/dashboard");
   return response.data;
-}
-
-export async function loginAdmin(email, password) {
-  const response = await api.post("/auth/login", { email, password });
-  return response.data; // expects { token, user }
 }

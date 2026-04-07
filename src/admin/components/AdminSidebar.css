@@ -1,19 +1,41 @@
 .admin-sidebar {
   width: 240px;
-  min-height: 100vh;
   background: #111827;
   display: flex;
   flex-direction: column;
-  transition: width 0.25s ease;
   flex-shrink: 0;
   position: sticky;
   top: 0;
   height: 100vh;
   overflow: hidden;
+  transition: width 0.25s ease;
+  z-index: 50;
 }
 
 .admin-sidebar.collapsed { width: 64px; }
 
+/* ── Mobile: hidden off-screen by default, slides in as drawer ── */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .admin-sidebar.drawer-open {
+    transform: translateX(0);
+  }
+
+  /* Always show full labels on mobile drawer */
+  .admin-sidebar .sidebar-link-label { display: block !important; }
+  .admin-sidebar .sidebar-user-info  { display: block !important; }
+}
+
+/* ── Header ── */
 .sidebar-header {
   display: flex;
   align-items: center;
@@ -49,6 +71,15 @@
 
 .sidebar-toggle:hover { color: #fff; background: #1f2937; }
 
+.desktop-only { display: flex; }
+.mobile-only  { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-only { display: none; }
+  .mobile-only  { display: flex; }
+}
+
+/* ── Nav ── */
 .sidebar-nav {
   flex: 1;
   padding: 16px 8px;
@@ -62,7 +93,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border-radius: 8px;
   text-decoration: none;
   color: #9ca3af;
@@ -77,6 +108,11 @@
 
 .sidebar-link-icon { flex-shrink: 0; display: flex; }
 
+/* Hide label text when collapsed on desktop */
+.admin-sidebar.collapsed .sidebar-link-label { display: none; }
+.admin-sidebar.collapsed .sidebar-user-info  { display: none; }
+
+/* ── Footer ── */
 .sidebar-footer {
   padding: 16px 8px;
   border-top: 1px solid #1f2937;

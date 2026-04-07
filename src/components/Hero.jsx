@@ -48,9 +48,7 @@ export default function Hero({ onTrack }) {
         </form>
 
         <p className="hero-hint">
-          Try: <button className="hint-btn" onClick={() => onTrack("TRK001234567")}>TRK001234567</button>,{" "}
-          <button className="hint-btn" onClick={() => onTrack("TRK987654321")}>TRK987654321</button>, or{" "}
-          <button className="hint-btn" onClick={() => onTrack("TRK555000111")}>TRK555000111</button>
+          Enter your tracking ID above to get started.
         </p>
       </div>
 

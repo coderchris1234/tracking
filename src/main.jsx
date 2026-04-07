@@ -8,8 +8,6 @@ import AdminLayout from "./admin/components/AdminLayout.jsx";
 import LoginPage from "./admin/pages/LoginPage.jsx";
 import DashboardPage from "./admin/pages/DashboardPage.jsx";
 import ShipmentsPage from "./admin/pages/ShipmentsPage.jsx";
-import CustomersPage from "./admin/pages/CustomersPage.jsx";
-import SettingsPage from "./admin/pages/SettingsPage.jsx";
 import "./index.css";
 
 createRoot(document.getElementById("root")).render(
@@ -28,8 +26,6 @@ createRoot(document.getElementById("root")).render(
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<DashboardPage />} />
               <Route path="shipments" element={<ShipmentsPage />} />
-              <Route path="customers" element={<CustomersPage />} />
-              <Route path="settings" element={<SettingsPage />} />
             </Route>
           </Routes>
         </BrowserRouter>
