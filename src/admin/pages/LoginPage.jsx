@@ -29,7 +29,7 @@ export default function LoginPage() {
       <div className="login-card">
         <div className="login-logo">
           <FaTruck size={24} color="#f97316" />
-          <span>SwiftShip</span>
+          <span>Globe Line Express</span>
         </div>
 
         <h1 className="login-title">Admin Login</h1>
@@ -43,7 +43,7 @@ export default function LoginPage() {
             <input
               id="email"
               // type="email"
-              placeholder="admin@company.com"
+              placeholder="admin@globelineexpress.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

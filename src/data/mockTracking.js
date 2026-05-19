@@ -6,7 +6,7 @@ export const mockShipments = {
     destination: "Los Angeles, CA",
     currentLocation: "Dallas, TX",
     estimatedDelivery: "April 2, 2026",
-    carrier: "SwiftShip Express",
+    carrier: "Globe Line Express",
     weight: "2.4 kg",
     timeline: [
       { step: "Ordered", date: "Mar 28, 2026", time: "09:00 AM", location: "New York, NY", completed: true, active: false },
@@ -23,7 +23,7 @@ export const mockShipments = {
     destination: "Miami, FL",
     currentLocation: "Miami, FL",
     estimatedDelivery: "Mar 30, 2026",
-    carrier: "SwiftShip Express",
+    carrier: "Globe Line Express",
     weight: "1.1 kg",
     timeline: [
       { step: "Ordered", date: "Mar 25, 2026", time: "11:00 AM", location: "Chicago, IL", completed: true, active: false },
@@ -40,7 +40,7 @@ export const mockShipments = {
     destination: "Boston, MA",
     currentLocation: "Seattle, WA",
     estimatedDelivery: "Apr 5, 2026",
-    carrier: "SwiftShip Express",
+    carrier: "Globe Line Express",
     weight: "3.8 kg",
     timeline: [
       { step: "Ordered", date: "Mar 31, 2026", time: "07:00 AM", location: "Seattle, WA", completed: true, active: true },

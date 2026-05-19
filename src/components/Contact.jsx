@@ -1,5 +1,5 @@
 import {
-  FaPhone, FaEnvelope, FaComments, FaMapMarkerAlt, FaArrowRight
+  FaPhone, FaEnvelope, FaMapMarkerAlt, FaArrowRight, FaWhatsapp
 } from "react-icons/fa";
 import "./Contact.css";
 
@@ -17,10 +17,10 @@ export default function Contact() {
 
         <div className="contact-grid">
           <div className="contact-info">
-            <ContactItem icon={<FaPhone size={18} color="#1a56db" />} label="Phone Support" value="+1 (800) 555-0199" sub="Mon–Sun, 24/7" href="tel:+18005550199" />
-            <ContactItem icon={<FaEnvelope size={18} color="#f97316" />} label="Email Support" value="support@swiftship.com" sub="Response within 2 hours" href="mailto:support@swiftship.com" />
-            <ContactItem icon={<FaComments size={18} color="#16a34a" />} label="Live Chat" value="Chat with an agent" sub="Average wait: 2 min" href="#" />
-            <ContactItem icon={<FaMapMarkerAlt size={18} color="#9333ea" />} label="Headquarters" value="123 Logistics Ave, Suite 400" sub="New York, NY 10001" />
+            <ContactItem icon={<FaPhone size={18} color="#1a56db" />} label="Phone Support" value="+972543252384" sub="Mon–Sun, 24/7" href="tel:+972543252384" />
+            <ContactItem icon={<FaEnvelope size={18} color="#f97316" />} label="Email Support" value="support@globelineexpress.com" sub="Response within 2 hours" href="mailto:support@globelineexpress.com" />
+            <ContactItem icon={<FaWhatsapp size={18} color="#25d366" />} label="WhatsApp" value="+972543252384" href="https://wa.me/972543252384" />
+            <ContactItem icon={<FaMapMarkerAlt size={18} color="#9333ea" />} label="Headquarters" value="20 Hamelacha Street, Lod, Israel 71520" />
           </div>
 
           <form className="contact-form" onSubmit={(e) => e.preventDefault()}>

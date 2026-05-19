@@ -16,7 +16,7 @@ export default function Navbar({ onNavTrack }) {
       <div className="navbar-inner">
         <a href="#home" className="navbar-logo" onClick={() => setMenuOpen(false)}>
           <FaTruck size={22} color="#1a56db" />
-          <span>SwiftShip</span>
+          <span>Globe Line Express</span>
         </a>
 
         <button

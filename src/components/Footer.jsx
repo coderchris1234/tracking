@@ -8,9 +8,9 @@ export default function Footer() {
         <div className="footer-brand">
           <div className="footer-logo">
             <FaTruck size={20} color="#f97316" />
-            <span>SwiftShip</span>
+            <span>Globe Line Express</span>
           </div>
-          <p>Reliable shipping solutions for individuals and businesses worldwide.</p>
+          <p>Connecting the world, delivering trust.</p>
         </div>
         <div className="footer-links">
           <div>
@@ -40,7 +40,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2026 SwiftShip. All rights reserved.</p>
+        <p>© 2026 Globe Line Express. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -31,7 +31,7 @@ export default function AdminSidebar({ collapsed, onToggle, drawerOpen, onDrawer
       <div className="sidebar-header">
         <div className="sidebar-logo">
           <FaTruck size={20} color="#f97316" />
-          {!collapsed && <span>SwiftShip</span>}
+          {!collapsed && <span>Globe Line Express</span>}
         </div>
         {/* Desktop toggle */}
         <button className="sidebar-toggle desktop-only" onClick={onToggle} aria-label="Toggle sidebar">
